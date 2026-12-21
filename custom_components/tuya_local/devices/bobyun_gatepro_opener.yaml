@@ -3,6 +3,9 @@ products:
   - id: rzqbb9bm0mymxyqh
     manufacturer: BoboYun Tech
     model: gatePro
+  - id: e1kqiug8
+    manufacturer: BoboYun Tech
+    model: gatePro
 entities:
   - entity: cover
     class: gate
@@ -10,15 +13,32 @@ entities:
       - id: 10
         type: string
         name: action
+        readonly: true
         mapping:
           - dps_val: opened
-            value: open
+            value: opened
           - dps_val: closed
             value: closed
           - dps_val: opening
             value: opening
           - dps_val: closing
             value: closing
+          - dps_val: Pause
+            value: Pause
+          - dps_val: afterReset
+            value: afterReset
+          - dps_val: invalid
+            value: invalid
+          - dps_val: openedPedestrian
+            value: opened
+          - dps_val: openingPedestrian
+            value: opening
+          - dps_val: closingPedestrian
+            value: closing
+          - dps_val: partiallyOpen
+            value: partiallyOpen
+          - dps_val: pausePedestrian
+            value: pausePedestrian
           - value: null
       - id: 103
         type: boolean
@@ -49,10 +69,79 @@ entities:
       - id: 142
         type: string
         name: info
+        readonly: true
       - id: 150
         type: string
         optional: true
         name: brand
+        readonly: true
+        mapping:
+          - dps_val: none
+            value: none
+          - dps_val: AND
+            value: AND
+          - dps_val: LSSD
+            value: LSSD
+          - dps_val: Joy
+            value: Joy
+          - dps_val: Lymatic
+            value: Lymatic
+          - dps_val: Alutech
+            value: Alutech
+          - dps_val: OSSD
+            value: OSSD
+          - dps_val: Holkos
+            value: Holkos
+          - dps_val: Safe
+            value: Safe
+          - dps_val: Grital
+            value: Grital
+          - dps_val: GR
+            value: GR
+          - dps_val: VDS
+            value: VDS
+          - dps_val: PowerDrive
+            value: PowerDrive
+          - dps_val: MotorMatic
+            value: MotorMatic
+          - dps_val: MOVE
+            value: MOVE
+          - dps_val: ALSE
+            value: ALSE
+  - entity: sensor
+    name: Gate state
+    class: enum
+    icon: "mdi:gate"
+    dps:
+      - id: 10
+        type: string
+        name: sensor
+        readonly: true
+        mapping:
+          - dps_val: opened
+            value: opened
+          - dps_val: closed
+            value: closed
+          - dps_val: opening
+            value: opening
+          - dps_val: closing
+            value: closing
+          - dps_val: Pause
+            value: Pause
+          - dps_val: afterReset
+            value: afterReset
+          - dps_val: invalid
+            value: invalid
+          - dps_val: openedPedestrian
+            value: openedPedestrian
+          - dps_val: openingPedestrian
+            value: openingPedestrian
+          - dps_val: closingPedestrian
+            value: closingPedestrian
+          - dps_val: partiallyOpen
+            value: partiallyOpen
+          - dps_val: pausePedestrian
+            value: pausePedestrian
   - entity: light
     hidden: unavailable
     dps:
@@ -62,6 +151,15 @@ entities:
       - id: 144
         type: boolean
         name: available
+        readonly: true
+  - entity: binary_sensor
+    name: Light present
+    category: diagnostic
+    dps:
+      - id: 144
+        type: boolean
+        name: sensor
+        readonly: true
   - entity: button
     name: Pedestrian
     category: config
@@ -83,6 +181,7 @@ entities:
         type: string
         name: event
         optional: true
+        readonly: true
         mapping:
           - dps_val: "No"
             value: null
@@ -106,6 +205,40 @@ entities:
             value: Detector failure
           - dps_val: bruteForceOpening
             value: Forced open
+  - entity: sensor
+    name: Alarm
+    class: enum
+    category: diagnostic
+    icon: "mdi:alarm-light"
+    dps:
+      - id: 141
+        type: string
+        name: sensor
+        optional: true
+        readonly: true
+        mapping:
+          - dps_val: "No"
+            value: "No"
+          - dps_val: openLongTime
+            value: openLongTime
+          - dps_val: systemError
+            value: systemError
+          - dps_val: temperatureError
+            value: temperatureError
+          - dps_val: batteryError
+            value: batteryError
+          - dps_val: encoderError
+            value: encoderError
+          - dps_val: ACfails
+            value: ACfails
+          - dps_val: stopError
+            value: stopError
+          - dps_val: photoError
+            value: photoError
+          - dps_val: detectError
+            value: detectError
+          - dps_val: bruteForceOpening
+            value: bruteForceOpening
   - entity: button
     name: Learn code 1
     category: config
@@ -121,6 +254,12 @@ entities:
         mapping:
           - dps_val: showAll
             value: true
+          - dps_val: hidden
+            value: false
+          - dps_val: hideRadio
+            value: false
+          - dps_val: hideSettings
+            value: false
           - value: false
   - entity: button
     name: Learn code 2
@@ -137,6 +276,12 @@ entities:
         mapping:
           - dps_val: showAll
             value: true
+          - dps_val: hidden
+            value: false
+          - dps_val: hideRadio
+            value: false
+          - dps_val: hideSettings
+            value: false
           - value: false
   - entity: button
     name: Learn code 3
@@ -153,6 +298,12 @@ entities:
         mapping:
           - dps_val: showAll
             value: true
+          - dps_val: hidden
+            value: false
+          - dps_val: hideRadio
+            value: false
+          - dps_val: hideSettings
+            value: false
           - value: false
   - entity: button
     name: Learn code 4
@@ -169,6 +320,12 @@ entities:
         mapping:
           - dps_val: showAll
             value: true
+          - dps_val: hidden
+            value: false
+          - dps_val: hideRadio
+            value: false
+          - dps_val: hideSettings
+            value: false
           - value: false
   - entity: button
     name: Erase codes
@@ -185,6 +342,12 @@ entities:
         mapping:
           - dps_val: showAll
             value: true
+          - dps_val: hidden
+            value: false
+          - dps_val: hideRadio
+            value: false
+          - dps_val: hideSettings
+            value: false
           - value: false
   - entity: select
     name: Operation mode
@@ -212,6 +375,12 @@ entities:
         mapping:
           - dps_val: hidden
             value: false
+          - dps_val: showAll
+            value: true
+          - dps_val: hideRadio
+            value: true
+          - dps_val: hideSettings
+            value: false
           - value: true
   - entity: number
     name: Pause time
@@ -227,11 +396,19 @@ entities:
         range:
           min: 0
           max: 299
+        mapping:
+          - step: 1
       - id: 139
         type: string
         name: available
         mapping:
           - dps_val: hidden
+            value: false
+          - dps_val: showAll
+            value: true
+          - dps_val: hideRadio
+            value: true
+          - dps_val: hideSettings
             value: false
           - value: true
   - entity: select
@@ -243,6 +420,7 @@ entities:
       - id: 139
         type: string
         name: option
+        readonly: true
         mapping:
           - dps_val: hidden
             value: Basic
@@ -250,6 +428,8 @@ entities:
             value: Except RF
           - dps_val: showAll
             value: Show all
+          - dps_val: hideSettings
+            value: Except settings
   - entity: switch
     name: Keep open
     category: config
@@ -265,6 +445,7 @@ entities:
       - id: 143
         type: string
         name: option
+        readonly: true
         mapping:
           - dps_val: swing
             value: Swing
@@ -302,4 +483,61 @@ entities:
         mapping:
           - dps_val: hidden
             value: false
+          - dps_val: showAll
+            value: true
+          - dps_val: hideRadio
+            value: true
+          - dps_val: hideSettings
+            value: false
           - value: true
+  - entity: sensor
+    name: Customer
+    class: enum
+    category: diagnostic
+    dps:
+      - id: 150
+        type: string
+        name: sensor
+        optional: true
+        readonly: true
+        mapping:
+          - dps_val: none
+            value: none
+          - dps_val: AND
+            value: AND
+          - dps_val: LSSD
+            value: LSSD
+          - dps_val: Joy
+            value: Joy
+          - dps_val: Lymatic
+            value: Lymatic
+          - dps_val: Alutech
+            value: Alutech
+          - dps_val: OSSD
+            value: OSSD
+          - dps_val: Holkos
+            value: Holkos
+          - dps_val: Safe
+            value: Safe
+          - dps_val: Grital
+            value: Grital
+          - dps_val: GR
+            value: GR
+          - dps_val: VDS
+            value: VDS
+          - dps_val: PowerDrive
+            value: PowerDrive
+          - dps_val: MotorMatic
+            value: MotorMatic
+          - dps_val: MOVE
+            value: MOVE
+          - dps_val: ALSE
+            value: ALSE
+  - entity: sensor
+    name: Info
+    category: diagnostic
+    dps:
+      - id: 142
+        type: string
+        name: sensor
+        readonly: true
